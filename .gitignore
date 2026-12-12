@@ -1,0 +1,25 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Logs and temporary preview files
+*.log
+_preview_*.html
+_m_*.png
+
+# Local environment / credentials (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Dependency folders (not needed for this plain PHP project)
+node_modules/
+vendor/
+
+# Composer/Node lock files if tooling is added later
+composer.lock
+package-lock.json
