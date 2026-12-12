@@ -373,20 +373,17 @@ dilaporkan adalah hasil eksekusi sebenarnya, bukan klaim. Pengguna tetap
 bertanggung jawab memverifikasi data film, memenuhi ketentuan akademik terkait
 penggunaan AI, dan menyesuaikan laporan bila diperlukan.
 
-## Mengunggah ke GitHub
+## Repositori GitHub
 
-Repositori belum dipublikasikan; tidak ada tautan fiktif di proyek ini. Langkah
-mengunggah:
+Repositori proyek: <https://github.com/zilzahra06-dot/Moodvie>
+
+Perubahan berikutnya dapat diunggah dengan:
 
 ```bash
-cd moodvie
-git init
 git add .
-git commit -m "Initial commit: Moodvie mood-based movie recommendation"
-git branch -M main
-git remote add origin <URL_REPOSITORI_GITHUB_ANDA>
-git push -u origin main
+git commit -m "Deskripsi perubahan"
+git push
 ```
 
-Pastikan file `.gitignore` sudah ada agar file sistem/IDE tidak ikut terunggah,
-dan jangan menyimpan kredensial apa pun di repositori.
+File `.gitignore` sudah disiapkan agar file sistem/IDE, log, dan file pratinjau
+tidak ikut terunggah. Jangan menyimpan kredensial apa pun di repositori.
