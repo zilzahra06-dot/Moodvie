@@ -19,6 +19,12 @@ $noResults  = false;
 $submitted  = false;
 $selectedMood = '';
 $recommendations = [];
+$durationInput = '';
+$durationApplied = false;
+$durationValue = null;
+$action = 'find';
+$surpriseRequested = false;
+$surprisePick = null;
 
 try {
     $movies = load_movie_data();
@@ -29,6 +35,12 @@ try {
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $submitted = true;
     $moodInput = normalize_mood($_POST['mood'] ?? null);
+    $action = (($_POST['action'] ?? '') === 'surprise') ? 'surprise' : 'find';
+    $surpriseRequested = ($action === 'surprise');
+
+    $durationRaw   = $_POST['max_duration'] ?? null;
+    $durationInput = is_string($durationRaw) ? trim($durationRaw) : '';
+    $durationCheck = validate_duration($durationRaw);
 
     if ($moodInput === '') {
         $formError = 'Pick a mood first — it is the only thing we need from you.';
@@ -37,11 +49,21 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     } elseif ($dataError !== null) {
         $formError = 'We could not build a watchlist because the movie library failed to load.';
     } else {
-        $selectedMood    = $moodInput;
-        $recommendations = find_recommendations($movies, $selectedMood);
+        /* Keep the chosen mood selected even when the duration is rejected. */
+        $selectedMood = $moodInput;
 
-        if ($recommendations === []) {
-            $noResults = true;
+        if (!$durationCheck['valid']) {
+            $formError = (string) $durationCheck['error'];
+        } else {
+            $durationApplied = (bool) $durationCheck['applied'];
+            $durationValue   = $durationCheck['value'];
+            $recommendations = recommend_movies($movies, $selectedMood, $durationValue);
+
+            if ($recommendations === []) {
+                $noResults = true;
+            } elseif ($surpriseRequested) {
+                $surprisePick = pick_random_movie($recommendations);
+            }
         }
     }
 }
@@ -208,10 +230,41 @@ require __DIR__ . '/includes/header.php';
                     </div>
                 </fieldset>
 
+                <div class="duration-field">
+                    <div class="duration-copy">
+                        <label class="duration-label" for="max-duration">
+                            Maximum Movie Duration <span class="duration-optional">(optional)</span>
+                        </label>
+                        <p class="duration-hint" id="duration-hint">
+                            Whole number from 10 to 180 minutes. Leave empty to skip the duration filter.
+                        </p>
+                    </div>
+                    <div class="duration-control">
+                        <input
+                            class="duration-input"
+                            type="number"
+                            id="max-duration"
+                            name="max_duration"
+                            min="10"
+                            max="180"
+                            step="1"
+                            inputmode="numeric"
+                            placeholder="e.g. 120"
+                            value="<?= esc($durationInput) ?>"
+                            aria-describedby="duration-hint"
+                        >
+                        <span class="duration-unit" aria-hidden="true">minutes</span>
+                    </div>
+                </div>
+
                 <div class="mood-submit">
-                    <button class="btn btn--blue" type="submit">
-                        Find my movie
+                    <button class="btn btn--blue" type="submit" name="action" value="find">
+                        Find My Movie
                         <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+                    </button>
+                    <button class="btn btn--gold" type="submit" name="action" value="surprise">
+                        Surprise Me
+                        <span class="btn-arrow" aria-hidden="true">&#9733;</span>
                     </button>
                     <p class="mood-hint">
                         One mood is enough. Your pick is checked on the server before anything is recommended.
@@ -242,12 +295,109 @@ require __DIR__ . '/includes/header.php';
             <?php endif; ?>
 
             <?php if ($recommendations !== [] && $activeMood !== null): ?>
+                <?php if ($surprisePick !== null): ?>
+                    <?php
+                    $pick             = $surprisePick;
+                    $pickTitle        = (string) ($pick['title'] ?? 'Untitled');
+                    $pickYear         = isset($pick['year']) ? (string) $pick['year'] : '—';
+                    $pickRuntime      = isset($pick['runtime_minutes']) ? (int) $pick['runtime_minutes'] : 0;
+                    $pickModalId      = 'modal-tonight';
+                    ?>
+                    <div class="tonight-pick" id="tonight-pick">
+                        <div class="tonight-head">
+                            <p class="tonight-kicker">Surprise Me &middot; random from your matches</p>
+                            <h3 class="tonight-title">Tonight's <em>Pick</em></h3>
+                            <p class="tonight-sub">
+                                One film chosen at random from the <?= esc(count($recommendations)) ?> recommendations below.
+                            </p>
+                        </div>
+
+                        <article class="tonight-card">
+                            <figure class="poster-frame tonight-poster">
+                                <img
+                                    src="<?= esc(movie_poster($pick)) ?>"
+                                    alt="Poster for <?= esc($pickTitle) ?> (<?= esc($pickYear) ?>)"
+                                    width="600"
+                                    height="900"
+                                    data-fallback="<?= esc(MOODVIE_PLACEHOLDER) ?>"
+                                >
+                                <span class="poster-tag"><?= esc($activeMood['tagline']) ?></span>
+                            </figure>
+
+                            <div class="movie-body tonight-body">
+                                <h4 class="movie-title"><?= esc($pickTitle) ?></h4>
+                                <p class="movie-meta">
+                                    <span><?= esc($pickYear) ?></span>
+                                    <span aria-hidden="true">&middot;</span>
+                                    <span><?= esc($pickRuntime > 0 ? format_runtime($pickRuntime) : 'Runtime n/a') ?></span>
+                                </p>
+                                <p class="movie-genres"><?= movie_genres($pick) ?></p>
+                                <p class="movie-synopsis"><?= esc($pick['synopsis'] ?? '') ?></p>
+
+                                <div class="match-box">
+                                    <p class="match-label">Why it fits</p>
+                                    <p class="match-text"><?= esc($pick['match_reason'] ?? '') ?></p>
+                                </div>
+
+                                <button class="text-btn" type="button" data-modal-target="<?= esc($pickModalId) ?>">
+                                    Full details
+                                    <span aria-hidden="true">&rarr;</span>
+                                </button>
+                            </div>
+                        </article>
+
+                        <dialog class="movie-modal" id="<?= esc($pickModalId) ?>" aria-labelledby="<?= esc($pickModalId) ?>-title">
+                            <div class="modal-inner">
+                                <button class="modal-close" type="button" data-modal-close aria-label="Close details">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+
+                                <img
+                                    class="modal-poster"
+                                    src="<?= esc(movie_poster($pick)) ?>"
+                                    alt="Poster for <?= esc($pickTitle) ?>"
+                                    width="600"
+                                    height="900"
+                                    data-fallback="<?= esc(MOODVIE_PLACEHOLDER) ?>"
+                                >
+
+                                <div class="modal-copy">
+                                    <p class="modal-kicker">Tonight's Pick &middot; <?= esc($activeMood['label']) ?></p>
+                                    <h3 class="modal-title" id="<?= esc($pickModalId) ?>-title"><?= esc($pickTitle) ?></h3>
+                                    <p class="movie-meta">
+                                        <span><?= esc($pickYear) ?></span>
+                                        <span aria-hidden="true">&middot;</span>
+                                        <span><?= esc($pickRuntime > 0 ? format_runtime($pickRuntime) : 'Runtime n/a') ?></span>
+                                    </p>
+                                    <p class="modal-genres"><?= movie_genres($pick) ?></p>
+                                    <p class="modal-synopsis"><?= esc($pick['synopsis'] ?? '') ?></p>
+
+                                    <div class="match-box match-box--modal">
+                                        <p class="match-label">Why we picked it</p>
+                                        <p class="match-text"><?= esc($pick['match_reason'] ?? '') ?></p>
+                                    </div>
+
+                                    <p class="modal-footnote">
+                                        Moodvie is a recommendation club, not a streaming service.
+                                        Watch it wherever you normally do.
+                                    </p>
+                                </div>
+                            </div>
+                        </dialog>
+                    </div>
+                <?php endif; ?>
+
                 <div class="results-bar">
                     <p class="results-kicker">Now showing</p>
                     <p class="results-title">
-                        <?= esc(count($recommendations)) ?> films for <em><?= esc($activeMood['tagline']) ?></em>
+                        <?= esc(count($recommendations)) ?> films found for <em><?= esc($activeMood['tagline']) ?></em>
                     </p>
-                    <p class="results-sub">Selected mood: <?= esc($activeMood['label']) ?></p>
+                    <p class="results-sub">
+                        Selected mood: <?= esc($activeMood['label']) ?>
+                        <?php if ($durationApplied && $durationValue !== null): ?>
+                            &middot; Maximum duration: <?= esc($durationValue) ?> minutes
+                        <?php endif; ?>
+                    </p>
                 </div>
 
                 <ul class="movie-grid">
@@ -340,11 +490,23 @@ require __DIR__ . '/includes/header.php';
             <?php elseif ($noResults && $activeMood !== null): ?>
                 <div class="empty-state empty-state--notice">
                     <span class="empty-star" aria-hidden="true">&#9733;</span>
-                    <h3 class="empty-title">The reel came up empty.</h3>
-                    <p class="empty-text">
-                        No films are tagged for <strong><?= esc($activeMood['tagline']) ?></strong> yet.
-                        Try another mood and we will find something for you.
-                    </p>
+                    <?php if ($durationApplied && $durationValue !== null): ?>
+                        <h3 class="empty-title">No movies match your mood and selected duration.</h3>
+                        <p class="empty-text">
+                            No films tagged for <strong><?= esc($activeMood['tagline']) ?></strong> run for
+                            <?= esc($durationValue) ?> minutes or less.
+                            Try a longer maximum duration or another mood.
+                            <?php if ($surpriseRequested): ?>
+                                There is nothing to pick for Surprise Me yet.
+                            <?php endif; ?>
+                        </p>
+                    <?php else: ?>
+                        <h3 class="empty-title">The reel came up empty.</h3>
+                        <p class="empty-text">
+                            No films are tagged for <strong><?= esc($activeMood['tagline']) ?></strong> yet.
+                            Try another mood and we will find something for you.
+                        </p>
+                    <?php endif; ?>
                     <a class="btn btn--blue btn--small" href="index.php#mood">Pick another mood</a>
                 </div>
 

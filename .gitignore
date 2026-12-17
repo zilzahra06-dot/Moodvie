@@ -11,6 +11,9 @@ desktop.ini
 _preview_*.html
 _m_*.png
 
+# Local screenshot not part of the project
+Cuplikan layar 2026-12-13 202256.png
+
 # Local environment / credentials (never commit secrets)
 .env
 .env.*

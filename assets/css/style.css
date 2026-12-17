@@ -439,9 +439,9 @@ ul {
 .ticket--back .ticket-mid {
     font-family: var(--serif);
     font-style: italic;
-    font-size: 2.1rem;
+    font-size: 1.5rem;
     line-height: 1;
-    text-align: center;
+    text-align: left;
     color: var(--blue);
 }
 
@@ -912,6 +912,89 @@ ul {
     color: var(--muted);
 }
 
+/* optional maximum duration filter */
+
+.duration-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-top: 1.8rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--paper);
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    box-shadow: 5px 5px 0 var(--gold);
+}
+
+.duration-copy {
+    max-width: 48ch;
+}
+
+.duration-label {
+    display: block;
+    font-family: var(--display);
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.duration-optional {
+    margin-left: 0.3rem;
+    font-family: var(--body);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+}
+
+.duration-hint {
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.duration-control {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.duration-input {
+    width: 8.6rem;
+    padding: 0.65rem 0.9rem;
+    font-family: var(--display);
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--navy);
+    background: var(--cream);
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+}
+
+.duration-input::placeholder {
+    font-family: var(--body);
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+}
+
+.duration-input:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.duration-unit {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
 /* ------------------------------- watchlist ------------------------------ */
 
 .watchlist-section {
@@ -972,6 +1055,78 @@ ul {
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: rgba(245, 240, 230, 0.6);
+}
+
+/* surprise pick */
+
+.tonight-pick {
+    margin-bottom: 2.4rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 2px dashed rgba(15, 23, 42, 0.3);
+}
+
+.tonight-head {
+    margin-bottom: 1.2rem;
+}
+
+.tonight-kicker {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.tonight-title {
+    margin-top: 0.3rem;
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.02;
+    text-transform: uppercase;
+}
+
+.tonight-title em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    font-size: 1.12em;
+    color: var(--blue);
+}
+
+.tonight-sub {
+    margin-top: 0.4rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.tonight-card {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    overflow: hidden;
+    background: var(--cream);
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    box-shadow: 10px 10px 0 var(--gold);
+}
+
+.tonight-poster {
+    height: 100%;
+    border-right: 2px solid var(--navy);
+    border-bottom: 0;
+}
+
+.tonight-card:hover .poster-frame img {
+    transform: scale(1.035);
+}
+
+.tonight-body {
+    justify-content: center;
+    padding: 1.5rem 1.7rem;
+}
+
+.tonight-body .movie-title {
+    font-size: 1.55rem;
 }
 
 /* movie cards */
@@ -1682,6 +1837,22 @@ ul {
 
     .movie-grid {
         grid-template-columns: 1fr;
+    }
+
+    .tonight-card {
+        grid-template-columns: 1fr;
+    }
+
+    .tonight-poster {
+        width: 100%;
+        max-width: 230px;
+        margin: 0 auto;
+        border-right: 0;
+        border-bottom: 2px solid var(--navy);
+    }
+
+    .tonight-body {
+        padding: 1.15rem 1.15rem 1.3rem;
     }
 
     .movie-card {

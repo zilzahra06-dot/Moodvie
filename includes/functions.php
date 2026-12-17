@@ -11,6 +11,9 @@ declare(strict_types=1);
 const MOODVIE_DATA_FILE = __DIR__ . '/../data/movies.json';
 const MOODVIE_PLACEHOLDER = 'assets/images/placeholder.svg';
 const MOODVIE_MAX_RECOMMENDATIONS = 6;
+const MOODVIE_MIN_DURATION = 10;
+const MOODVIE_MAX_DURATION = 180;
+const MOODVIE_DURATION_ERROR = 'Please enter a whole number between 10 and 180 minutes.';
 
 /**
  * The six supported moods, in display order.
@@ -176,6 +179,137 @@ function find_recommendations(array $movies, string $mood, int $limit = MOODVIE_
     }
 
     return $recommendations;
+}
+
+/**
+ * Validate the optional "maximum movie duration" form input.
+ *
+ * The form sends a string. Empty input (null or whitespace) means the filter
+ * is not used. Anything else must be a whole number written with digits only,
+ * between 10 and 180 minutes inclusive; decimals, negative numbers, text and
+ * non-string values are rejected with the same friendly message so the server
+ * never trusts browser-side validation.
+ *
+ * Branches are kept explicit so this function can be used later for white box
+ * testing (control flow graph, cyclomatic complexity, independent paths).
+ *
+ * @return array{valid: bool, applied: bool, value: ?int, error: ?string}
+ */
+function validate_duration(mixed $raw): array
+{
+    $invalid = [
+        'valid'   => false,
+        'applied' => false,
+        'value'   => null,
+        'error'   => MOODVIE_DURATION_ERROR,
+    ];
+
+    /* Missing field: the duration filter is optional. */
+    if ($raw === null) {
+        return ['valid' => true, 'applied' => false, 'value' => null, 'error' => null];
+    }
+
+    if (!is_string($raw)) {
+        return $invalid;
+    }
+
+    $text = trim($raw);
+
+    /* Empty input: the duration filter is not used. */
+    if ($text === '') {
+        return ['valid' => true, 'applied' => false, 'value' => null, 'error' => null];
+    }
+
+    /* Digits only: rejects decimals (120.5), signs (+120), spaces inside and text. */
+    if (preg_match('/^\d+$/', $text) !== 1) {
+        return $invalid;
+    }
+
+    $minutes = (int) $text;
+
+    if ($minutes < MOODVIE_MIN_DURATION) {
+        return $invalid;
+    }
+
+    if ($minutes > MOODVIE_MAX_DURATION) {
+        return $invalid;
+    }
+
+    return ['valid' => true, 'applied' => true, 'value' => $minutes, 'error' => null];
+}
+
+/**
+ * Keep only movies whose runtime is less than or equal to the maximum.
+ *
+ * A null maximum means the optional duration filter is not active, so the
+ * list is returned unchanged.
+ *
+ * @param list<array<string, mixed>> $movies
+ * @return list<array<string, mixed>>
+ */
+function filter_by_duration(array $movies, ?int $maxMinutes): array
+{
+    if ($maxMinutes === null) {
+        return $movies;
+    }
+
+    $filtered = [];
+
+    foreach ($movies as $movie) {
+        if (!isset($movie['runtime_minutes']) || !is_numeric($movie['runtime_minutes'])) {
+            continue;
+        }
+
+        if ((int) $movie['runtime_minutes'] <= $maxMinutes) {
+            $filtered[] = $movie;
+        }
+    }
+
+    return $filtered;
+}
+
+/**
+ * Build the final watchlist: match the mood, apply the optional duration
+ * filter, then keep at most $limit films.
+ *
+ * @param list<array<string, mixed>> $movies
+ * @throws InvalidArgumentException when $mood is not a known category.
+ * @return list<array<string, mixed>>
+ */
+function recommend_movies(array $movies, string $mood, ?int $maxMinutes = null, int $limit = MOODVIE_MAX_RECOMMENDATIONS): array
+{
+    $moodMatches = find_recommendations($movies, $mood, count($movies));
+    $eligible    = filter_by_duration($moodMatches, $maxMinutes);
+
+    if ($limit < 1) {
+        return [];
+    }
+
+    return array_slice($eligible, 0, $limit);
+}
+
+/**
+ * Pick one movie at random from a list of already validated recommendations.
+ *
+ * Returns null when the list is empty; a single movie is returned as-is.
+ * random_int() is used instead of rand() for an unbiased choice.
+ *
+ * @param list<array<string, mixed>> $movies
+ * @return array<string, mixed>|null
+ */
+function pick_random_movie(array $movies): ?array
+{
+    $count = count($movies);
+
+    if ($count === 0) {
+        return null;
+    }
+
+    if ($count === 1) {
+        return $movies[0];
+    }
+
+    return $movies[random_int(0, $count - 1)];
 }
 
 /**

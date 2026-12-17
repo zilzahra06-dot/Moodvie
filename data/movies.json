@@ -1,575 +1,799 @@
 {
-  "meta": {
-    "title": "Moodvie movie dataset",
-    "version": "1.0.0",
-    "updated": "2026-12-12",
-    "notes": "Title, release year and runtime are cross-checked against the films' TMDb/Wikipedia pages. Every film carries an explicit runtime_minutes field so the upcoming UTS duration filter can reuse this data without changes. 'verified' marks whether year/runtime were checked against a public source."
-  },
-  "movies": [
-    {
-      "id": "mv-001",
-      "title": "Paddington 2",
-      "year": 2017,
-      "genres": ["Comedy", "Family", "Adventure"],
-      "runtime_minutes": 103,
-      "synopsis": "Paddington settles into life with the Brown family and takes a job to buy a special pop-up book for his aunt, until a stage actor steals it.",
-      "poster": "assets/images/posters/paddington-2.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "stressed"],
-      "reasons": {
-        "happy": "A warm, joke-stuffed charmer that keeps you smiling from the first marmalade sandwich to the last.",
-        "stressed": "Pure comfort cinema: gentle stakes, kind characters and a story that feels like a hug."
-      },
-      "verified": true
+    "meta": {
+        "title": "Moodvie movie dataset",
+        "version": "1.0.0",
+        "updated": "2026-12-12",
+        "notes": "Title, release year and runtime are cross-checked against the films' TMDb/Wikipedia pages. Every film carries an explicit runtime_minutes field so the upcoming UTS duration filter can reuse this data without changes. 'verified' marks whether year/runtime were checked against a public source."
     },
-    {
-      "id": "mv-002",
-      "title": "The Grand Budapest Hotel",
-      "year": 2014,
-      "genres": ["Comedy", "Adventure", "Crime"],
-      "runtime_minutes": 99,
-      "synopsis": "A legendary concierge and his loyal lobby boy get tangled in a stolen painting, a family inheritance and a Europe on the edge of war.",
-      "poster": "assets/images/posters/the-grand-budapest-hotel.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "relaxed"],
-      "reasons": {
-        "happy": "Witty, fast and visually delightful, with a playful tone that lifts the whole evening.",
-        "relaxed": "Symmetrical, pastel-pink and endlessly charming, it drifts by like a storybook you can sink into."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-003",
-      "title": "School of Rock",
-      "year": 2003,
-      "genres": ["Comedy", "Music"],
-      "runtime_minutes": 109,
-      "synopsis": "A failed rocker fakes his way into a substitute teaching job and secretly turns a class of straight-A students into a band.",
-      "poster": "assets/images/posters/school-of-rock.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "stressed"],
-      "reasons": {
-        "happy": "Loud, silly and full of great music, the kind of comedy that makes you laugh out loud alone.",
-        "stressed": "Watching a bunch of kids discover rock and roll is a dependable way to forget about deadlines."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-004",
-      "title": "Singin' in the Rain",
-      "year": 1952,
-      "genres": ["Musical", "Comedy", "Romance"],
-      "runtime_minutes": 103,
-      "synopsis": "A silent film star struggles with the arrival of sound while falling for a young dancer who should be his new leading lady.",
-      "poster": "assets/images/posters/singin-in-the-rain.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "romantic"],
-      "reasons": {
-        "happy": "Nonstop dancing, bright colours and the most joyful rain ever filmed. Instant mood repair.",
-        "romantic": "A love story told in tap shoes, with a romance as light and sweet as the title song."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-005",
-      "title": "Amélie",
-      "year": 2001,
-      "genres": ["Romance", "Comedy"],
-      "runtime_minutes": 122,
-      "synopsis": "A shy Parisian waitress decides to quietly rearrange other people's lives for the better, and almost forgets her own chance at love.",
-      "poster": "assets/images/posters/amelie.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "romantic"],
-      "reasons": {
-        "happy": "Whimsical, green-and-gold and full of tiny delights that remind you the world can be lovely.",
-        "romantic": "A shy, offbeat courtship where every small gesture feels enormous. Ideal for hopeless romantics."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-006",
-      "title": "Spirited Away",
-      "year": 2001,
-      "genres": ["Animation", "Fantasy", "Adventure"],
-      "runtime_minutes": 125,
-      "synopsis": "A girl wanders into a spirit world and must work in a bathhouse for gods to free her parents and find her way home.",
-      "poster": "assets/images/posters/spirited-away.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "relaxed"],
-      "reasons": {
-        "happy": "A gorgeous adventure with lovable creatures and a triumphant ending that leaves you glowing.",
-        "relaxed": "Slow, dreamlike and beautiful, perfect for letting your mind float somewhere gentler."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-007",
-      "title": "Coco",
-      "year": 2017,
-      "genres": ["Animation", "Family", "Fantasy"],
-      "runtime_minutes": 105,
-      "synopsis": "A boy who dreams of music is pulled into the Land of the Dead, where he uncovers the truth about his family's history.",
-      "poster": "assets/images/posters/coco.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "sad"],
-      "reasons": {
-        "happy": "Bright, musical and full of life, with a celebration of family that makes you feel good.",
-        "sad": "The final act is a masterclass in bittersweet tears about memory, family and being remembered."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-008",
-      "title": "Knives Out",
-      "year": 2019,
-      "genres": ["Mystery", "Comedy", "Crime"],
-      "runtime_minutes": 130,
-      "synopsis": "A detective with a theatrical drawl investigates the death of a wealthy novelist, and every relative has something to hide.",
-      "poster": "assets/images/posters/knives-out.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "excited"],
-      "reasons": {
-        "happy": "A witty whodunit with a cast clearly having the time of their lives. Endlessly fun to watch.",
-        "excited": "Twist after twist, sharp dialogue and a mystery that keeps you guessing until the last scene."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-009",
-      "title": "The Secret Life of Walter Mitty",
-      "year": 2013,
-      "genres": ["Adventure", "Comedy", "Drama"],
-      "runtime_minutes": 114,
-      "synopsis": "A daydreaming magazine photo editor leaves his desk and travels the world to track down a missing negative.",
-      "poster": "assets/images/posters/the-secret-life-of-walter-mitty.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "stressed"],
-      "reasons": {
-        "happy": "A big-hearted adventure with stunning landscapes and a reminder that life is worth showing up for.",
-        "stressed": "Calm, uplifting and wide-open, it quietly untangles the knot in your chest."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-010",
-      "title": "Manchester by the Sea",
-      "year": 2016,
-      "genres": ["Drama"],
-      "runtime_minutes": 137,
-      "synopsis": "A grief-stricken janitor returns to his hometown to care for his teenage nephew and face the tragedy he left behind.",
-      "poster": "assets/images/posters/manchester-by-the-sea.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad"],
-      "reasons": {
-        "sad": "Quiet, honest and devastating, this is the film to watch when you need to feel something deeply."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-011",
-      "title": "Grave of the Fireflies",
-      "year": 1988,
-      "genres": ["Animation", "Drama", "War"],
-      "runtime_minutes": 89,
-      "synopsis": "Two siblings try to survive in wartime Japan after their home is destroyed and their family slips away.",
-      "poster": "assets/images/posters/grave-of-the-fireflies.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad"],
-      "reasons": {
-        "sad": "A tender, heartbreaking story of brother and sister. Have tissues ready and watch it in peace."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-012",
-      "title": "The Pursuit of Happyness",
-      "year": 2006,
-      "genres": ["Drama", "Family"],
-      "runtime_minutes": 117,
-      "synopsis": "A homeless salesman struggles through an unpaid internship while raising his son and chasing a better life.",
-      "poster": "assets/images/posters/the-pursuit-of-happyness.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad"],
-      "reasons": {
-        "sad": "A story that lets you cry about hardship and then cry again because of hope."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-013",
-      "title": "Inside Out",
-      "year": 2015,
-      "genres": ["Animation", "Family", "Drama"],
-      "runtime_minutes": 95,
-      "synopsis": "The emotions inside eleven-year-old Riley's head try to keep her life together when her family moves to a new city.",
-      "poster": "assets/images/posters/inside-out.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad"],
-      "reasons": {
-        "sad": "It understands that sadness is not a problem to fix, which is exactly what you need on a heavy day."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-014",
-      "title": "Aftersun",
-      "year": 2022,
-      "genres": ["Drama"],
-      "runtime_minutes": 102,
-      "synopsis": "A woman revisits holiday footage of a summer with her young father, slowly sensing what she could not see as a child.",
-      "poster": "assets/images/posters/aftersun.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad", "relaxed"],
-      "reasons": {
-        "sad": "A gentle, lingering film about a parent you cannot fully save. It stays with you for days.",
-        "relaxed": "Shot like a sun-faded home video, quiet and slow, ideal for a soft, reflective evening."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-015",
-      "title": "The Notebook",
-      "year": 2004,
-      "genres": ["Romance", "Drama"],
-      "runtime_minutes": 123,
-      "synopsis": "An elderly man reads a love story to a woman in a nursing home, recalling a summer romance that refused to end.",
-      "poster": "assets/images/posters/the-notebook.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad", "romantic"],
-      "reasons": {
-        "sad": "An unashamedly emotional love story built to make you cry happy and sad tears at once.",
-        "romantic": "Rain, letters, a porch and a promise that survives decades. Maximum hopeless-romantic energy."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-016",
-      "title": "Lost in Translation",
-      "year": 2003,
-      "genres": ["Drama", "Romance"],
-      "runtime_minutes": 102,
-      "synopsis": "A lonely actor and a young newlywed drift through Tokyo together and form an unlikely, tender connection.",
-      "poster": "assets/images/posters/lost-in-translation.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad", "relaxed"],
-      "reasons": {
-        "sad": "A soft, melancholic film about feeling adrift, with company that makes the loneliness less heavy.",
-        "relaxed": "Slow nights, city lights and whispered conversations. Melancholy you can sink into."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-017",
-      "title": "In the Mood for Love",
-      "year": 2000,
-      "genres": ["Romance", "Drama"],
-      "runtime_minutes": 98,
-      "synopsis": "Two neighbours in 1960s Hong Kong discover their spouses' affair and form a restrained, aching bond of their own.",
-      "poster": "assets/images/posters/in-the-mood-for-love.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad", "romantic"],
-      "reasons": {
-        "sad": "A beautiful ache of a film about timing, longing and the love that never quite happens.",
-        "romantic": "Every glance, corridor and song is charged with desire. The most elegant romance on this list."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-018",
-      "title": "La La Land",
-      "year": 2016,
-      "genres": ["Romance", "Musical", "Drama"],
-      "runtime_minutes": 128,
-      "synopsis": "An aspiring actress and a jazz pianist fall in love in Los Angeles while chasing dreams that pull them apart.",
-      "poster": "assets/images/posters/la-la-land.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["sad", "romantic"],
-      "reasons": {
-        "sad": "A bittersweet ending about the cost of dreams, wrapped in songs that make the heart ache.",
-        "romantic": "Dancing in the dusk, singing in the car, and a what-if that will stay with you."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-019",
-      "title": "Chef",
-      "year": 2014,
-      "genres": ["Comedy", "Drama", "Adventure"],
-      "runtime_minutes": 114,
-      "synopsis": "A burnt-out restaurant chef starts a food truck with his son and rediscovers cooking, and himself, one city at a time.",
-      "poster": "assets/images/posters/chef.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["relaxed", "stressed"],
-      "reasons": {
-        "relaxed": "Warm food, good music and an easy road-trip rhythm. The cinematic equivalent of a lazy Sunday.",
-        "stressed": "Watching someone quit a job that makes them miserable is deeply, deliciously soothing."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-020",
-      "title": "Paterson",
-      "year": 2016,
-      "genres": ["Drama", "Comedy"],
-      "runtime_minutes": 118,
-      "synopsis": "A bus driver in Paterson, New Jersey writes poems in a notebook and finds quiet beauty in his daily routine.",
-      "poster": "assets/images/posters/paterson.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["relaxed", "stressed"],
-      "reasons": {
-        "relaxed": "A week of small routines and gentle attention. Nothing dramatic happens, and that is the point.",
-        "stressed": "It slows your breathing down and reminds you that an ordinary life can be enough."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-021",
-      "title": "Kiki's Delivery Service",
-      "year": 1989,
-      "genres": ["Animation", "Fantasy", "Family"],
-      "runtime_minutes": 103,
-      "synopsis": "A young witch moves to a seaside city, starts a delivery service on her broom, and learns to trust herself again.",
-      "poster": "assets/images/posters/kikis-delivery-service.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["relaxed", "stressed"],
-      "reasons": {
-        "relaxed": "Sea air, fresh bread and a gentle coming-of-age story with no villains in sight.",
-        "stressed": "A film about burnout and recovery that feels like permission to rest and start small."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-022",
-      "title": "My Neighbor Totoro",
-      "year": 1988,
-      "genres": ["Animation", "Fantasy", "Family"],
-      "runtime_minutes": 86,
-      "synopsis": "Two sisters move to the countryside and befriend a giant forest spirit while their mother is in hospital.",
-      "poster": "assets/images/posters/my-neighbor-totoro.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["relaxed", "stressed"],
-      "reasons": {
-        "relaxed": "Rain, forests and a bus stop in the woods. The softest film ever animated.",
-        "stressed": "No conflict, no rush, just childhood wonder and a very large, comforting creature."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-023",
-      "title": "Fantastic Mr. Fox",
-      "year": 2009,
-      "genres": ["Animation", "Comedy", "Adventure"],
-      "runtime_minutes": 87,
-      "synopsis": "A charming fox raids three nasty farmers' stores, endangering his family and the whole animal neighbourhood.",
-      "poster": "assets/images/posters/fantastic-mr-fox.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["relaxed", "stressed"],
-      "reasons": {
-        "relaxed": "Warm stop-motion, dry jokes and a cosy burrow of a story. Easy to settle into.",
-        "stressed": "Silly, stylish and only 87 minutes — a perfect small escape when you are worn out."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-024",
-      "title": "Julie & Julia",
-      "year": 2009,
-      "genres": ["Comedy", "Drama"],
-      "runtime_minutes": 123,
-      "synopsis": "A bored New Yorker cooks through Julia Child's cookbook while the film traces Child's own unlikely career in Paris.",
-      "poster": "assets/images/posters/julie-and-julia.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["relaxed"],
-      "reasons": {
-        "relaxed": "Butter, Paris and a project that brings someone back to life. Comfort food in movie form."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-025",
-      "title": "Before Sunrise",
-      "year": 1995,
-      "genres": ["Romance", "Drama"],
-      "runtime_minutes": 101,
-      "synopsis": "Two strangers meet on a train and spend one night walking through Vienna, talking about everything before dawn.",
-      "poster": "assets/images/posters/before-sunrise.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["romantic", "relaxed"],
-      "reasons": {
-        "romantic": "One night, endless conversation, and the feeling that you were there with them.",
-        "relaxed": "Low stakes, long takes and wandering streets — an easy, romantic drift of a film."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-026",
-      "title": "Pride & Prejudice",
-      "year": 2005,
-      "genres": ["Romance", "Drama"],
-      "runtime_minutes": 129,
-      "synopsis": "Elizabeth Bennet spars with the proud Mr. Darcy while family, money and manners complicate every meeting.",
-      "poster": "assets/images/posters/pride-and-prejudice.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["romantic"],
-      "reasons": {
-        "romantic": "Longing looks across crowded rooms and the most satisfying slow-burn romance in period drama."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-027",
-      "title": "Notting Hill",
-      "year": 1999,
-      "genres": ["Romance", "Comedy"],
-      "runtime_minutes": 124,
-      "synopsis": "A London bookshop owner's life turns upside down when he falls for a famous actress who walks into his shop.",
-      "poster": "assets/images/posters/notting-hill.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["romantic", "happy"],
-      "reasons": {
-        "romantic": "A fairy-tale meet-cute with charm, awkwardness and a blue door you will want to visit.",
-        "happy": "Sweet, funny and full of lovely supporting characters. A feel-good romance from start to finish."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-028",
-      "title": "Mad Max: Fury Road",
-      "year": 2015,
-      "genres": ["Action", "Adventure", "Science Fiction"],
-      "runtime_minutes": 120,
-      "synopsis": "Max joins Furiosa's escape across a desert wasteland in a nonstop chase away from a tyrant's army.",
-      "poster": "assets/images/posters/mad-max-fury-road.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["excited"],
-      "reasons": {
-        "excited": "Two hours of roaring engines, practical stunts and pure adrenaline. Impossible to scroll through."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-029",
-      "title": "Mission: Impossible – Fallout",
-      "year": 2018,
-      "genres": ["Action", "Thriller", "Adventure"],
-      "runtime_minutes": 147,
-      "synopsis": "Ethan Hunt races to recover stolen plutonium while a shadowy figure from his past keeps outmanoeuvring him.",
-      "poster": "assets/images/posters/mission-impossible-fallout.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["excited"],
-      "reasons": {
-        "excited": "Helicopters, rooftop chases and the best stunt work of the series. Grab the edge of your seat."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-030",
-      "title": "Se7en",
-      "year": 1995,
-      "genres": ["Thriller", "Crime", "Mystery"],
-      "runtime_minutes": 127,
-      "synopsis": "Two detectives hunt a serial killer who stages his murders around the seven deadly sins.",
-      "poster": "assets/images/posters/se7en.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["excited"],
-      "reasons": {
-        "excited": "Rain-soaked, grim and relentlessly tense, with an ending that still jolts first-time viewers."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-031",
-      "title": "Parasite",
-      "year": 2019,
-      "genres": ["Thriller", "Drama"],
-      "runtime_minutes": 132,
-      "synopsis": "A poor family infiltrates the household of a wealthy one, and the arrangement spirals somewhere nobody expected.",
-      "poster": "assets/images/posters/parasite.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["excited"],
-      "reasons": {
-        "excited": "A perfectly engineered thriller that turns on a dime. You will not check your phone once."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-032",
-      "title": "Get Out",
-      "year": 2017,
-      "genres": ["Thriller", "Horror", "Mystery"],
-      "runtime_minutes": 104,
-      "synopsis": "A young photographer visits his girlfriend's family estate and senses that something is deeply wrong with the household.",
-      "poster": "assets/images/posters/get-out.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["excited"],
-      "reasons": {
-        "excited": "Tense, clever and darkly funny, with a slow build that pays off in a breathless final act."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-033",
-      "title": "The Dark Knight",
-      "year": 2008,
-      "genres": ["Action", "Thriller", "Crime"],
-      "runtime_minutes": 152,
-      "synopsis": "Batman, Gordon and Harvey Dent try to dismantle Gotham's mob while the Joker pushes the city into chaos.",
-      "poster": "assets/images/posters/the-dark-knight.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["excited"],
-      "reasons": {
-        "excited": "Big, dark and riveting, with set pieces and a villain performance that command total attention."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-034",
-      "title": "Whiplash",
-      "year": 2014,
-      "genres": ["Drama", "Music"],
-      "runtime_minutes": 106,
-      "synopsis": "A young jazz drummer pushes himself to the limit under a terrifying conservatory teacher who demands perfection.",
-      "poster": "assets/images/posters/whiplash.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["excited", "stressed"],
-      "reasons": {
-        "excited": "Percussion played like a thriller. The final sequence is as electrifying as cinema gets.",
-        "stressed": "Putting every ounce of nervous energy into someone else's obsession is oddly cathartic."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-035",
-      "title": "Ocean's Eleven",
-      "year": 2001,
-      "genres": ["Crime", "Thriller", "Comedy"],
-      "runtime_minutes": 116,
-      "synopsis": "Danny Ocean assembles eleven specialists to rob three Las Vegas casinos on the same night.",
-      "poster": "assets/images/posters/oceans-eleven.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "relaxed"],
-      "reasons": {
-        "happy": "Slick, funny and effortlessly cool. A heist that feels like a night out with friends.",
-        "relaxed": "Stylish, low-stakes fun with a jazzy score and a plan that unfolds smoothly."
-      },
-      "verified": true
-    },
-    {
-      "id": "mv-036",
-      "title": "Everything Everywhere All at Once",
-      "year": 2022,
-      "genres": ["Science Fiction", "Action", "Comedy"],
-      "runtime_minutes": 139,
-      "synopsis": "A tired laundromat owner discovers she must connect with versions of herself across the multiverse to save reality.",
-      "poster": "assets/images/posters/everything-everywhere-all-at-once.svg",
-      "poster_source": "Original Moodvie artwork (free to use, see README)",
-      "moods": ["happy", "sad", "excited"],
-      "reasons": {
-        "happy": "Absurd, inventive and ultimately joyful about family, ambition and being kind.",
-        "sad": "Behind the chaos is a very moving story about a mother and daughter failing to reach each other.",
-        "excited": "A wildly kinetic multiverse ride with fight scenes, hot-dog fingers and zero downtime."
-      },
-      "verified": true
-    }
-  ]
+    "movies": [
+        {
+            "id": "mv-001",
+            "title": "Paddington 2",
+            "year": 2017,
+            "genres": [
+                "Comedy",
+                "Family",
+                "Adventure"
+            ],
+            "runtime_minutes": 103,
+            "synopsis": "Paddington settles into life with the Brown family and takes a job to buy a special pop-up book for his aunt, until a stage actor steals it.",
+            "poster": "assets/images/posters/mv-001.jpg",
+            "poster_source": "https://www.imdb.com/title/tt4468740/",
+            "moods": [
+                "happy",
+                "stressed"
+            ],
+            "reasons": {
+                "happy": "A warm, joke-stuffed charmer that keeps you smiling from the first marmalade sandwich to the last.",
+                "stressed": "Pure comfort cinema: gentle stakes, kind characters and a story that feels like a hug."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-002",
+            "title": "The Grand Budapest Hotel",
+            "year": 2014,
+            "genres": [
+                "Comedy",
+                "Adventure",
+                "Crime"
+            ],
+            "runtime_minutes": 99,
+            "synopsis": "A legendary concierge and his loyal lobby boy get tangled in a stolen painting, a family inheritance and a Europe on the edge of war.",
+            "poster": "assets/images/posters/mv-002.jpg",
+            "poster_source": "https://www.imdb.com/title/tt2278388/",
+            "moods": [
+                "happy",
+                "relaxed"
+            ],
+            "reasons": {
+                "happy": "Witty, fast and visually delightful, with a playful tone that lifts the whole evening.",
+                "relaxed": "Symmetrical, pastel-pink and endlessly charming, it drifts by like a storybook you can sink into."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-003",
+            "title": "School of Rock",
+            "year": 2003,
+            "genres": [
+                "Comedy",
+                "Music"
+            ],
+            "runtime_minutes": 109,
+            "synopsis": "A failed rocker fakes his way into a substitute teaching job and secretly turns a class of straight-A students into a band.",
+            "poster": "assets/images/posters/mv-003.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0332379/",
+            "moods": [
+                "happy",
+                "stressed"
+            ],
+            "reasons": {
+                "happy": "Loud, silly and full of great music, the kind of comedy that makes you laugh out loud alone.",
+                "stressed": "Watching a bunch of kids discover rock and roll is a dependable way to forget about deadlines."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-004",
+            "title": "Singin' in the Rain",
+            "year": 1952,
+            "genres": [
+                "Musical",
+                "Comedy",
+                "Romance"
+            ],
+            "runtime_minutes": 103,
+            "synopsis": "A silent film star struggles with the arrival of sound while falling for a young dancer who should be his new leading lady.",
+            "poster": "assets/images/posters/mv-004.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0045152/",
+            "moods": [
+                "happy",
+                "romantic"
+            ],
+            "reasons": {
+                "happy": "Nonstop dancing, bright colours and the most joyful rain ever filmed. Instant mood repair.",
+                "romantic": "A love story told in tap shoes, with a romance as light and sweet as the title song."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-005",
+            "title": "Amélie",
+            "year": 2001,
+            "genres": [
+                "Romance",
+                "Comedy"
+            ],
+            "runtime_minutes": 122,
+            "synopsis": "A shy Parisian waitress decides to quietly rearrange other people's lives for the better, and almost forgets her own chance at love.",
+            "poster": "assets/images/posters/mv-005.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0211915/",
+            "moods": [
+                "happy",
+                "romantic"
+            ],
+            "reasons": {
+                "happy": "Whimsical, green-and-gold and full of tiny delights that remind you the world can be lovely.",
+                "romantic": "A shy, offbeat courtship where every small gesture feels enormous. Ideal for hopeless romantics."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-006",
+            "title": "Spirited Away",
+            "year": 2001,
+            "genres": [
+                "Animation",
+                "Fantasy",
+                "Adventure"
+            ],
+            "runtime_minutes": 125,
+            "synopsis": "A girl wanders into a spirit world and must work in a bathhouse for gods to free her parents and find her way home.",
+            "poster": "assets/images/posters/mv-006.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0245429/",
+            "moods": [
+                "happy",
+                "relaxed"
+            ],
+            "reasons": {
+                "happy": "A gorgeous adventure with lovable creatures and a triumphant ending that leaves you glowing.",
+                "relaxed": "Slow, dreamlike and beautiful, perfect for letting your mind float somewhere gentler."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-007",
+            "title": "Coco",
+            "year": 2017,
+            "genres": [
+                "Animation",
+                "Family",
+                "Fantasy"
+            ],
+            "runtime_minutes": 105,
+            "synopsis": "A boy who dreams of music is pulled into the Land of the Dead, where he uncovers the truth about his family's history.",
+            "poster": "assets/images/posters/mv-007.jpg",
+            "poster_source": "https://www.imdb.com/title/tt2380307/",
+            "moods": [
+                "happy",
+                "sad"
+            ],
+            "reasons": {
+                "happy": "Bright, musical and full of life, with a celebration of family that makes you feel good.",
+                "sad": "The final act is a masterclass in bittersweet tears about memory, family and being remembered."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-008",
+            "title": "Knives Out",
+            "year": 2019,
+            "genres": [
+                "Mystery",
+                "Comedy",
+                "Crime"
+            ],
+            "runtime_minutes": 130,
+            "synopsis": "A detective with a theatrical drawl investigates the death of a wealthy novelist, and every relative has something to hide.",
+            "poster": "assets/images/posters/mv-008.jpg",
+            "poster_source": "https://www.imdb.com/title/tt8946378/",
+            "moods": [
+                "happy",
+                "excited"
+            ],
+            "reasons": {
+                "happy": "A witty whodunit with a cast clearly having the time of their lives. Endlessly fun to watch.",
+                "excited": "Twist after twist, sharp dialogue and a mystery that keeps you guessing until the last scene."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-009",
+            "title": "The Secret Life of Walter Mitty",
+            "year": 2013,
+            "genres": [
+                "Adventure",
+                "Comedy",
+                "Drama"
+            ],
+            "runtime_minutes": 114,
+            "synopsis": "A daydreaming magazine photo editor leaves his desk and travels the world to track down a missing negative.",
+            "poster": "assets/images/posters/mv-009.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0359950/",
+            "moods": [
+                "happy",
+                "stressed"
+            ],
+            "reasons": {
+                "happy": "A big-hearted adventure with stunning landscapes and a reminder that life is worth showing up for.",
+                "stressed": "Calm, uplifting and wide-open, it quietly untangles the knot in your chest."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-010",
+            "title": "Manchester by the Sea",
+            "year": 2016,
+            "genres": [
+                "Drama"
+            ],
+            "runtime_minutes": 137,
+            "synopsis": "A grief-stricken janitor returns to his hometown to care for his teenage nephew and face the tragedy he left behind.",
+            "poster": "assets/images/posters/mv-010.jpg",
+            "poster_source": "https://www.imdb.com/title/tt4034228/",
+            "moods": [
+                "sad"
+            ],
+            "reasons": {
+                "sad": "Quiet, honest and devastating, this is the film to watch when you need to feel something deeply."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-011",
+            "title": "Grave of the Fireflies",
+            "year": 1988,
+            "genres": [
+                "Animation",
+                "Drama",
+                "War"
+            ],
+            "runtime_minutes": 89,
+            "synopsis": "Two siblings try to survive in wartime Japan after their home is destroyed and their family slips away.",
+            "poster": "assets/images/posters/mv-011.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0095327/",
+            "moods": [
+                "sad"
+            ],
+            "reasons": {
+                "sad": "A tender, heartbreaking story of brother and sister. Have tissues ready and watch it in peace."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-012",
+            "title": "The Pursuit of Happyness",
+            "year": 2006,
+            "genres": [
+                "Drama",
+                "Family"
+            ],
+            "runtime_minutes": 117,
+            "synopsis": "A homeless salesman struggles through an unpaid internship while raising his son and chasing a better life.",
+            "poster": "assets/images/posters/mv-012.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0454921/",
+            "moods": [
+                "sad"
+            ],
+            "reasons": {
+                "sad": "A story that lets you cry about hardship and then cry again because of hope."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-013",
+            "title": "Inside Out",
+            "year": 2015,
+            "genres": [
+                "Animation",
+                "Family",
+                "Drama"
+            ],
+            "runtime_minutes": 95,
+            "synopsis": "The emotions inside eleven-year-old Riley's head try to keep her life together when her family moves to a new city.",
+            "poster": "assets/images/posters/mv-013.jpg",
+            "poster_source": "https://www.imdb.com/title/tt2096673/",
+            "moods": [
+                "sad"
+            ],
+            "reasons": {
+                "sad": "It understands that sadness is not a problem to fix, which is exactly what you need on a heavy day."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-014",
+            "title": "Aftersun",
+            "year": 2022,
+            "genres": [
+                "Drama"
+            ],
+            "runtime_minutes": 102,
+            "synopsis": "A woman revisits holiday footage of a summer with her young father, slowly sensing what she could not see as a child.",
+            "poster": "assets/images/posters/mv-014.jpg",
+            "poster_source": "https://www.imdb.com/title/tt19770238/",
+            "moods": [
+                "sad",
+                "relaxed"
+            ],
+            "reasons": {
+                "sad": "A gentle, lingering film about a parent you cannot fully save. It stays with you for days.",
+                "relaxed": "Shot like a sun-faded home video, quiet and slow, ideal for a soft, reflective evening."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-015",
+            "title": "The Notebook",
+            "year": 2004,
+            "genres": [
+                "Romance",
+                "Drama"
+            ],
+            "runtime_minutes": 123,
+            "synopsis": "An elderly man reads a love story to a woman in a nursing home, recalling a summer romance that refused to end.",
+            "poster": "assets/images/posters/mv-015.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0332280/",
+            "moods": [
+                "sad",
+                "romantic"
+            ],
+            "reasons": {
+                "sad": "An unashamedly emotional love story built to make you cry happy and sad tears at once.",
+                "romantic": "Rain, letters, a porch and a promise that survives decades. Maximum hopeless-romantic energy."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-016",
+            "title": "Lost in Translation",
+            "year": 2003,
+            "genres": [
+                "Drama",
+                "Romance"
+            ],
+            "runtime_minutes": 102,
+            "synopsis": "A lonely actor and a young newlywed drift through Tokyo together and form an unlikely, tender connection.",
+            "poster": "assets/images/posters/mv-016.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0335266/",
+            "moods": [
+                "sad",
+                "relaxed"
+            ],
+            "reasons": {
+                "sad": "A soft, melancholic film about feeling adrift, with company that makes the loneliness less heavy.",
+                "relaxed": "Slow nights, city lights and whispered conversations. Melancholy you can sink into."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-017",
+            "title": "In the Mood for Love",
+            "year": 2000,
+            "genres": [
+                "Romance",
+                "Drama"
+            ],
+            "runtime_minutes": 98,
+            "synopsis": "Two neighbours in 1960s Hong Kong discover their spouses' affair and form a restrained, aching bond of their own.",
+            "poster": "assets/images/posters/mv-017.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0118694/",
+            "moods": [
+                "sad",
+                "romantic"
+            ],
+            "reasons": {
+                "sad": "A beautiful ache of a film about timing, longing and the love that never quite happens.",
+                "romantic": "Every glance, corridor and song is charged with desire. The most elegant romance on this list."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-018",
+            "title": "La La Land",
+            "year": 2016,
+            "genres": [
+                "Romance",
+                "Musical",
+                "Drama"
+            ],
+            "runtime_minutes": 128,
+            "synopsis": "An aspiring actress and a jazz pianist fall in love in Los Angeles while chasing dreams that pull them apart.",
+            "poster": "assets/images/posters/mv-018.jpg",
+            "poster_source": "https://www.imdb.com/title/tt3783958/",
+            "moods": [
+                "sad",
+                "romantic"
+            ],
+            "reasons": {
+                "sad": "A bittersweet ending about the cost of dreams, wrapped in songs that make the heart ache.",
+                "romantic": "Dancing in the dusk, singing in the car, and a what-if that will stay with you."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-019",
+            "title": "Chef",
+            "year": 2014,
+            "genres": [
+                "Comedy",
+                "Drama",
+                "Adventure"
+            ],
+            "runtime_minutes": 114,
+            "synopsis": "A burnt-out restaurant chef starts a food truck with his son and rediscovers cooking, and himself, one city at a time.",
+            "poster": "assets/images/posters/mv-019.jpg",
+            "poster_source": "https://www.imdb.com/title/tt2883512/",
+            "moods": [
+                "relaxed",
+                "stressed"
+            ],
+            "reasons": {
+                "relaxed": "Warm food, good music and an easy road-trip rhythm. The cinematic equivalent of a lazy Sunday.",
+                "stressed": "Watching someone quit a job that makes them miserable is deeply, deliciously soothing."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-020",
+            "title": "Paterson",
+            "year": 2016,
+            "genres": [
+                "Drama",
+                "Comedy"
+            ],
+            "runtime_minutes": 118,
+            "synopsis": "A bus driver in Paterson, New Jersey writes poems in a notebook and finds quiet beauty in his daily routine.",
+            "poster": "assets/images/posters/mv-020.jpg",
+            "poster_source": "https://www.imdb.com/title/tt5247022/",
+            "moods": [
+                "relaxed",
+                "stressed"
+            ],
+            "reasons": {
+                "relaxed": "A week of small routines and gentle attention. Nothing dramatic happens, and that is the point.",
+                "stressed": "It slows your breathing down and reminds you that an ordinary life can be enough."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-021",
+            "title": "Kiki's Delivery Service",
+            "year": 1989,
+            "genres": [
+                "Animation",
+                "Fantasy",
+                "Family"
+            ],
+            "runtime_minutes": 103,
+            "synopsis": "A young witch moves to a seaside city, starts a delivery service on her broom, and learns to trust herself again.",
+            "poster": "assets/images/posters/mv-021.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0097814/",
+            "moods": [
+                "relaxed",
+                "stressed"
+            ],
+            "reasons": {
+                "relaxed": "Sea air, fresh bread and a gentle coming-of-age story with no villains in sight.",
+                "stressed": "A film about burnout and recovery that feels like permission to rest and start small."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-022",
+            "title": "My Neighbor Totoro",
+            "year": 1988,
+            "genres": [
+                "Animation",
+                "Fantasy",
+                "Family"
+            ],
+            "runtime_minutes": 86,
+            "synopsis": "Two sisters move to the countryside and befriend a giant forest spirit while their mother is in hospital.",
+            "poster": "assets/images/posters/mv-022.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0096283/",
+            "moods": [
+                "relaxed",
+                "stressed"
+            ],
+            "reasons": {
+                "relaxed": "Rain, forests and a bus stop in the woods. The softest film ever animated.",
+                "stressed": "No conflict, no rush, just childhood wonder and a very large, comforting creature."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-023",
+            "title": "Fantastic Mr. Fox",
+            "year": 2009,
+            "genres": [
+                "Animation",
+                "Comedy",
+                "Adventure"
+            ],
+            "runtime_minutes": 87,
+            "synopsis": "A charming fox raids three nasty farmers' stores, endangering his family and the whole animal neighbourhood.",
+            "poster": "assets/images/posters/mv-023.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0432283/",
+            "moods": [
+                "relaxed",
+                "stressed"
+            ],
+            "reasons": {
+                "relaxed": "Warm stop-motion, dry jokes and a cosy burrow of a story. Easy to settle into.",
+                "stressed": "Silly, stylish and only 87 minutes — a perfect small escape when you are worn out."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-024",
+            "title": "Julie & Julia",
+            "year": 2009,
+            "genres": [
+                "Comedy",
+                "Drama"
+            ],
+            "runtime_minutes": 123,
+            "synopsis": "A bored New Yorker cooks through Julia Child's cookbook while the film traces Child's own unlikely career in Paris.",
+            "poster": "assets/images/posters/mv-024.jpg",
+            "poster_source": "https://www.imdb.com/title/tt1135503/",
+            "moods": [
+                "relaxed"
+            ],
+            "reasons": {
+                "relaxed": "Butter, Paris and a project that brings someone back to life. Comfort food in movie form."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-025",
+            "title": "Before Sunrise",
+            "year": 1995,
+            "genres": [
+                "Romance",
+                "Drama"
+            ],
+            "runtime_minutes": 101,
+            "synopsis": "Two strangers meet on a train and spend one night walking through Vienna, talking about everything before dawn.",
+            "poster": "assets/images/posters/mv-025.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0112471/",
+            "moods": [
+                "romantic",
+                "relaxed"
+            ],
+            "reasons": {
+                "romantic": "One night, endless conversation, and the feeling that you were there with them.",
+                "relaxed": "Low stakes, long takes and wandering streets — an easy, romantic drift of a film."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-026",
+            "title": "Pride & Prejudice",
+            "year": 2005,
+            "genres": [
+                "Romance",
+                "Drama"
+            ],
+            "runtime_minutes": 129,
+            "synopsis": "Elizabeth Bennet spars with the proud Mr. Darcy while family, money and manners complicate every meeting.",
+            "poster": "assets/images/posters/mv-026.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0414387/",
+            "moods": [
+                "romantic"
+            ],
+            "reasons": {
+                "romantic": "Longing looks across crowded rooms and the most satisfying slow-burn romance in period drama."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-027",
+            "title": "Notting Hill",
+            "year": 1999,
+            "genres": [
+                "Romance",
+                "Comedy"
+            ],
+            "runtime_minutes": 124,
+            "synopsis": "A London bookshop owner's life turns upside down when he falls for a famous actress who walks into his shop.",
+            "poster": "assets/images/posters/mv-027.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0125439/",
+            "moods": [
+                "romantic",
+                "happy"
+            ],
+            "reasons": {
+                "romantic": "A fairy-tale meet-cute with charm, awkwardness and a blue door you will want to visit.",
+                "happy": "Sweet, funny and full of lovely supporting characters. A feel-good romance from start to finish."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-028",
+            "title": "Mad Max: Fury Road",
+            "year": 2015,
+            "genres": [
+                "Action",
+                "Adventure",
+                "Science Fiction"
+            ],
+            "runtime_minutes": 120,
+            "synopsis": "Max joins Furiosa's escape across a desert wasteland in a nonstop chase away from a tyrant's army.",
+            "poster": "assets/images/posters/mv-028.jpg",
+            "poster_source": "https://www.imdb.com/title/tt1392190/",
+            "moods": [
+                "excited"
+            ],
+            "reasons": {
+                "excited": "Two hours of roaring engines, practical stunts and pure adrenaline. Impossible to scroll through."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-029",
+            "title": "Mission: Impossible – Fallout",
+            "year": 2018,
+            "genres": [
+                "Action",
+                "Thriller",
+                "Adventure"
+            ],
+            "runtime_minutes": 147,
+            "synopsis": "Ethan Hunt races to recover stolen plutonium while a shadowy figure from his past keeps outmanoeuvring him.",
+            "poster": "assets/images/posters/mv-029.jpg",
+            "poster_source": "https://www.imdb.com/title/tt4912910/",
+            "moods": [
+                "excited"
+            ],
+            "reasons": {
+                "excited": "Helicopters, rooftop chases and the best stunt work of the series. Grab the edge of your seat."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-030",
+            "title": "Se7en",
+            "year": 1995,
+            "genres": [
+                "Thriller",
+                "Crime",
+                "Mystery"
+            ],
+            "runtime_minutes": 127,
+            "synopsis": "Two detectives hunt a serial killer who stages his murders around the seven deadly sins.",
+            "poster": "assets/images/posters/mv-030.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0114369/",
+            "moods": [
+                "excited"
+            ],
+            "reasons": {
+                "excited": "Rain-soaked, grim and relentlessly tense, with an ending that still jolts first-time viewers."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-031",
+            "title": "Parasite",
+            "year": 2019,
+            "genres": [
+                "Thriller",
+                "Drama"
+            ],
+            "runtime_minutes": 132,
+            "synopsis": "A poor family infiltrates the household of a wealthy one, and the arrangement spirals somewhere nobody expected.",
+            "poster": "assets/images/posters/mv-031.jpg",
+            "poster_source": "https://www.imdb.com/title/tt6751668/",
+            "moods": [
+                "excited"
+            ],
+            "reasons": {
+                "excited": "A perfectly engineered thriller that turns on a dime. You will not check your phone once."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-032",
+            "title": "Get Out",
+            "year": 2017,
+            "genres": [
+                "Thriller",
+                "Horror",
+                "Mystery"
+            ],
+            "runtime_minutes": 104,
+            "synopsis": "A young photographer visits his girlfriend's family estate and senses that something is deeply wrong with the household.",
+            "poster": "assets/images/posters/mv-032.jpg",
+            "poster_source": "https://www.imdb.com/title/tt5052448/",
+            "moods": [
+                "excited"
+            ],
+            "reasons": {
+                "excited": "Tense, clever and darkly funny, with a slow build that pays off in a breathless final act."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-033",
+            "title": "The Dark Knight",
+            "year": 2008,
+            "genres": [
+                "Action",
+                "Thriller",
+                "Crime"
+            ],
+            "runtime_minutes": 152,
+            "synopsis": "Batman, Gordon and Harvey Dent try to dismantle Gotham's mob while the Joker pushes the city into chaos.",
+            "poster": "assets/images/posters/mv-033.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0468569/",
+            "moods": [
+                "excited"
+            ],
+            "reasons": {
+                "excited": "Big, dark and riveting, with set pieces and a villain performance that command total attention."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-034",
+            "title": "Whiplash",
+            "year": 2014,
+            "genres": [
+                "Drama",
+                "Music"
+            ],
+            "runtime_minutes": 106,
+            "synopsis": "A young jazz drummer pushes himself to the limit under a terrifying conservatory teacher who demands perfection.",
+            "poster": "assets/images/posters/mv-034.jpg",
+            "poster_source": "https://www.imdb.com/title/tt2582802/",
+            "moods": [
+                "excited",
+                "stressed"
+            ],
+            "reasons": {
+                "excited": "Percussion played like a thriller. The final sequence is as electrifying as cinema gets.",
+                "stressed": "Putting every ounce of nervous energy into someone else's obsession is oddly cathartic."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-035",
+            "title": "Ocean's Eleven",
+            "year": 2001,
+            "genres": [
+                "Crime",
+                "Thriller",
+                "Comedy"
+            ],
+            "runtime_minutes": 116,
+            "synopsis": "Danny Ocean assembles eleven specialists to rob three Las Vegas casinos on the same night.",
+            "poster": "assets/images/posters/mv-035.jpg",
+            "poster_source": "https://www.imdb.com/title/tt0240772/",
+            "moods": [
+                "happy",
+                "relaxed"
+            ],
+            "reasons": {
+                "happy": "Slick, funny and effortlessly cool. A heist that feels like a night out with friends.",
+                "relaxed": "Stylish, low-stakes fun with a jazzy score and a plan that unfolds smoothly."
+            },
+            "verified": true
+        },
+        {
+            "id": "mv-036",
+            "title": "Everything Everywhere All at Once",
+            "year": 2022,
+            "genres": [
+                "Science Fiction",
+                "Action",
+                "Comedy"
+            ],
+            "runtime_minutes": 139,
+            "synopsis": "A tired laundromat owner discovers she must connect with versions of herself across the multiverse to save reality.",
+            "poster": "assets/images/posters/mv-036.jpg",
+            "poster_source": "https://www.imdb.com/title/tt6710474/",
+            "moods": [
+                "happy",
+                "sad",
+                "excited"
+            ],
+            "reasons": {
+                "happy": "Absurd, inventive and ultimately joyful about family, ambition and being kind.",
+                "sad": "Behind the chaos is a very moving story about a mother and daughter failing to reach each other.",
+                "excited": "A wildly kinetic multiverse ride with fight scenes, hot-dog fingers and zero downtime."
+            },
+            "verified": true
+        }
+    ]
 }

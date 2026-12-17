@@ -1,4 +1,8 @@
-# Catatan Pengujian Moodvie
+# Catatan Pengujian Moodvie — Tahap Tugas (Arsip)
+
+> Dokumen ini mencatat pengujian tahap **Tugas** (sebelum fitur UTS). Pengujian
+> terbaru untuk Duration Filter, Surprise Me, dan BVA ada di
+> [`testing-uts.md`](testing-uts.md).
 
 **Tanggal pengujian:** 12 Desember 2026
 **Lingkungan:** Windows, PHP 8.3.33 (CLI + built-in server), Chrome headless
